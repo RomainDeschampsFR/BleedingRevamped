@@ -21,12 +21,14 @@ namespace BleedingRevamped
             {
                 float BleedOutMintues = ba.m_DeathAfterBleeingOutMinutes;
 
-
+                MelonLogger.Msg("mins : " + mins);
+                MelonLogger.Msg("MinsBeforeDeath : " + BleedOutMintues);
                 ba.m_CurrentHP -= ba.m_MaxHP * mins / BleedOutMintues;
+                MelonLogger.Msg("HP : " + ba.m_CurrentHP);
 
                 BleedOutMintues *= Mathf.Exp(mins / (60f));
                 if (BleedOutMintues > 500000f)
-                {
+                {  
                     ba.m_BleedingOut = false;
                     BleedOutMintues = 0;
                     ba.m_ElapsedBleedingOutMinutes = 0;
@@ -56,6 +58,7 @@ namespace BleedingRevamped
             if (ba.m_Wounded)
             {
                 ba.m_CurrentHP += ba.m_CurrentHP / ba.m_MaxHP * mins / 60f;   //up to one HP 1 per hour
+                MelonLogger.Msg("HP RECOVERY : " + ba.m_CurrentHP / ba.m_MaxHP * mins / 60f);
                 if (ba.m_CurrentHP > ba.m_MaxHP)
                 {
                     ba.m_CurrentHP = ba.m_MaxHP;

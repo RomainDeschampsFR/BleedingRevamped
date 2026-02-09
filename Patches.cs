@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using MelonLoader;
 using HarmonyLib;
 using System.Threading.Tasks;
 
@@ -43,9 +44,10 @@ namespace BleedingRevamped
         [HarmonyPatch(typeof(BaseAi), nameof(BaseAi.UpdateWounds), new Type[] { typeof(float) })]
         internal static class BaseAi_UpdateWounds
         {
+
             private static void Postfix(BaseAi __instance, float realtimeSeconds)
             {
-
+                MelonLogger.Msg("BASEAI.UPDATEWOUNDS");
                 float Minutes = GameManager.GetTimeOfDayComponent().GetTODMinutes(realtimeSeconds);
 
                 BleedingRevamped.UpdateWounds(__instance, Minutes);
@@ -122,7 +124,7 @@ namespace BleedingRevamped
         {
             private static void Postfix(BaseAi __instance, BaseAiDataProxy proxy)
             {
-
+                MelonLogger.Msg("BASEAI.DeserializeUsingBaseAiDataProxy");
                 float num = GameManager.GetTimeOfDayComponent().GetHoursPlayedNotPaused() - proxy.m_HoursPlayed;
                 num *= 60f;
                 while (num > 1)

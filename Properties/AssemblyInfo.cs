@@ -12,8 +12,8 @@ using System.Runtime.InteropServices;
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
-[assembly: AssemblyVersion("2.2.0")]
-[assembly: AssemblyFileVersion("2.2.0")]
+[assembly: AssemblyVersion("2.2.1")]
+[assembly: AssemblyFileVersion("2.2.1")]
 
-[assembly: MelonInfo(typeof(BleedingRevamped.BleedingRevamped), "BleedingRevamped", "2.2.0", "Deus")]
+[assembly: MelonInfo(typeof(BleedingRevamped.BleedingRevamped), "BleedingRevamped", "2.2.1", "Romain, Deus")]
 [assembly: MelonGame("Hinterland", "TheLongDark")]
