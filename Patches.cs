@@ -47,12 +47,9 @@ namespace BleedingRevamped
 
             private static void Postfix(BaseAi __instance, float realtimeSeconds)
             {
-                MelonLogger.Msg("BASEAI.UPDATEWOUNDS");
                 float Minutes = GameManager.GetTimeOfDayComponent().GetTODMinutes(realtimeSeconds);
 
                 BleedingRevamped.UpdateWounds(__instance, Minutes);
-
-
             }
         }
 
@@ -112,8 +109,6 @@ namespace BleedingRevamped
                 BleedingRevamped.Log("m_BleedOutMinutesForRevolver: " + __result.m_BleedOutMinutesForRevolver.ToString());
                 BleedingRevamped.Log("m_BleedOutMinutesForFlareGunRound: " + __result.m_BleedOutMinutesForFlareGunRound.ToString());
 
-
-                //BleedingRevamped.Log(m_BleedOutMintues.ToString() + "     " + __instance.m_CurrentHP.ToString());
             }
         }
 
@@ -124,7 +119,6 @@ namespace BleedingRevamped
         {
             private static void Postfix(BaseAi __instance, BaseAiDataProxy proxy)
             {
-                MelonLogger.Msg("BASEAI.DeserializeUsingBaseAiDataProxy");
                 float num = GameManager.GetTimeOfDayComponent().GetHoursPlayedNotPaused() - proxy.m_HoursPlayed;
                 num *= 60f;
                 while (num > 1)
