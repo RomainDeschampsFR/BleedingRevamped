@@ -58,7 +58,6 @@ namespace BleedingRevamped
             if (ba.m_Wounded)
             {
                 ba.m_CurrentHP += ba.m_CurrentHP / ba.m_MaxHP * mins / 60f;   //up to one HP 1 per hour
-                MelonLogger.Msg("HP RECOVERY : " + ba.m_CurrentHP / ba.m_MaxHP * mins / 60f);
                 if (ba.m_CurrentHP > ba.m_MaxHP)
                 {
                     ba.m_CurrentHP = ba.m_MaxHP;
